@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Natalya</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+
+
+	<style>
+		html, body {
+			width: 100%;
+			height: 300vh;
+  			scroll-behavior: smooth;
+			overflow-x: hidden;
+
+		}
+
+		body {
+			
+				/* background: linear-gradient(rgb(236, 167, 208), rgb(223, 101, 192) ); */
+				background-color: white;
+		}
+		header {
+			position: fixed;
+			left: 0px;
+			top: 0px;
+			height: 100px;
+			background-color: white;
+			
+			width: 100%;
+		}
+
+		#head {
+			width: 100%;
+			display: flex;
+			justify-content: center;
+			list-style-type: none;
+			
+		}
+
+		.ref {
+
+			color: black;
+			flex-basis: 150px;
+			padding-top: 20px;
+			font-size: 1.1vw;
+			
+		}
+		.ref a{
+			text-decoration: none;
+		}
+
+		#me{
+			margin-top: 40px; 
+			width: 100%;
+			height: 470px;
+			/* background: linear-gradient(rgb(227, 168, 255), rgb(208, 47, 240) ); */
+
+			background-image: url('https://citymagazine.danas.rs/wp-content/uploads/2023/05/IMG-20230509-WA0009-e1683724637315.jpg');
+			background-repeat: no-repeat;
+			background-attachment: fixed;
+  			background-size: cover;
+			padding-top: 75px;
+
+		}
+
+		#info {
+			width: 300px;
+			background-color: whitesmoke;
+			margin: auto;
+			box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+			border-radius: 5px;
+
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+
+			
+		
+
+		}
+
+		#picture-me{
+			width:300px;
+			height:300px;
+			margin: auto;
+
+			border-top-left-radius: 5px;
+  			border-top-right-radius: 5px;
+			/* box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19); */
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+		}
+
+		.text{
+			 font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+				font-size: 16px;
+				line-height: 1.5;
+				color: #333; /* темно-серый, не чисто черный */
+				font-weight: 400;
+		}
+		.info-me{
+			margin-left: 5px;
+			margin-right: 5px;
+		}
+
+
+		#calendar{
+
+		
+			width: 100%;
+			height: 100%;
+			justify-content: center;
+			border-radius: 10px;
+		}
+
+		.days {
+			width: 400px;
+			
+		}
+		th, td {
+			padding: 15px;
+			color: grey;
+		}
+		td {
+			color: black;
+			font-size: 1.4vw;
+			font-weight: 550;
+		}
+		 .choice-free:hover {
+			background-color: #d3d3d3;
+			border-radius: 20px;
+			
+			cursor: pointer;
+			
+		}
+
+	
+		.font {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+		}
+		#make-record{
+			display: flex;
+			justify-content: center;
+			width: 100%;
+			gap: 100px;
+			padding-top: 100px;
+			
+		}
+
+		.text-form {
+			font-size: 1.2vw;
+		}
+		.right-side {
+			width: 40vw;
+			height: 60vh;
+			background-color: rgb(218, 213, 213);
+			border-radius: 20px;
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+
+			display: none;
+			/* background-color: rgb(65, 129, 185); */
+			/* visibility: hidden; */
+			
+
+			
+		}
+
+
+
+		.choice-user {
+			background-color: black;
+			color: white;
+			font-size: 1.4vw;
+			font-weight: 550;
+			border-radius: 20px;
+		}
+
+		.choice-not-active {
+			background-color: grey;
+			color: black;
+			opacity: 0.3;
+			font-size: 1.4vw;
+			font-weight: 550;
+			border-radius: 20px;
+		}
+
+		.choice-busy {
+			background-color: rgba(126, 1, 209, 0.849);
+			color: rgb(255, 255, 255);
+			opacity: 0.3;	
+			font-size: 1.4vw;
+			font-weight: 550;
+			border-radius: 20px;
+		}
+		
+		.form {
+			padding-top: 20px;
+			padding-left: 30px;
+			width: 100%;
+			margin: auto;
+		}
+
+		ul li {
+			display: flex;
+			align-items: center;
+			gap: 10px; /* расстояние между чекбоксом и текстом */
+			margin-bottom: 8px; /* немного отступов между пунктами */
+		}
+
+		button#create-record{
+			    background-color: #000;              /* чёрный фон */
+				color: #fff;                         /* белый текст */
+				font-size: 1.2vw;                    /* размер шрифта */
+				padding: 10px 20px;                  /* отступы */
+				border: none;                        /* без рамки */
+				border-radius: 8px;                  /* скруглённые углы */
+				cursor: pointer;                     /* курсор-рука */
+				transition: background-color 0.3s ease, transform 0.2s ease;
+			
+		}
+		button#create-record:hover{
+			background-color: #333;              /* чуть светлее при наведении */
+  			transform: scale(1.05); 
+		}
+
+		#coffe, #tea {
+			scale:1.5;
+		}
+		textarea {
+			font-size: 1vw;
+		}
+
+		@keyframes animation-appearance {
+			from {
+				opacity: 0;
+			}
+			to {
+				opacity: 1;
+		}
+		}
+
+		@keyframes animation-off {
+			from {
+				opacity: 1;
+			}
+			to {
+				opacity: 0;
+			}
+		}
+		.form-off {
+			animation: animation-off 2s ease-in-out 1 forwards;
+		}
+
+
+		.form-appearance {
+			animation: animation-appearance 4s ease-in-out 1 forwards;
+		}
+
+
+		/* .left-side {
+			transition: transform 3.5s ease;
+		} */
+
+		select {  
+			width: 20%;  
+			padding: 6px 10px;  
+			 
+			color: #333;  
+			background-color: #f9f9f9;  
+			border: 1px solid #ddd;  
+			border-radius: 4px;  
+			appearance: none;  
+			-webkit-appearance: none; /* для Safari */  
+			-moz-appearance: none; /* для Firefox */ 
+			
+			
+		}  
+
+		select:hover{
+			border: 1px solid black;
+		}
+
+		select, option{
+			font-weight: 500;
+			font-size: 0.8vw; 
+		}
+
+		option{
+			text-align: center;
+		}
+	</style>
+</head>
+
+
+<body>
+	<header>
+		<ul id="head">
+			<li class="ref" > <a href="#me">В начало</a></li>
+			<li class="ref"> <a href="#make-record">Записаться</a></li>
+			<li class="ref"> <a  href="">Прайс-лист</a></li>
+			<li class="ref" > <a  href="">Работы</a></li>
+			<li class="ref" ><a  href="">Контакты</a></li>
+
+		</ul>
+
+	</header>
+
+	<div id="me">
+		<div id="info">
+		
+			<div class="picture-me item"><img id="picture-me" src="static/assets/me.jpg" alt="Me picture"></div>
+			<div class="name-me item">
+				<h4 style="text-align: center; height:0px; font-size: 20px;">Кукушкина Агасья Ушкина</h4>
+			</div>
+			<div class="info-me item">
+				<span class="text">Еёsasdasdasdasdasdasdassdлиенты всегда остаются довольны не только результатом, но и временем в её компании</span>
+			</div>
+			
+		</div>
+		
+		<!-- Типа статьи о бо мне -->
+	</div>
+    
+	<div id="make-record">
+	
+		<div class="left-side"> 	<!-- слева расположить  -->
+				<div class="days">
+					<table id="calendar">
+						<caption> <span id="month" style="font-weight: 700;font-size: 2vw;">Месяц</span>  <span id="year" style="font-size: 1.7vw;color:grey;font-weight: 700;"></span></caption>
+						<thead>
+							<th>Пн</th>
+							<th>Вт</th>
+							<th>Ср</th>
+							<th>Чт</th>
+							<th>Пт</th>
+							<th>Сб</th>
+							<th>Вс</th>
+						</thead>
+						<tbody id="tbody">
+							
+							
+							
+						</tbody>
+					</table>
+			
+				</div>
+
+			<div class="service" >
+				<span class="font" style="font-size: 32px;">Выберите дату</span>
+			</div>
+		</div>
+		<div class="right-side" id="right-side">
+			<div class="form">
+
+
+
+				<div id="date-time-record">
+					<div id="date-record">
+						<label class="font" style="font-size: 1.4vw;">Выбранная дата:</label>
+						<br>
+						<span id="selected-date" class="font" style="font-size: 1.4vw;background-color: #a0d6ff !important;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);" ></span>
+					</div>
+					<div id="time-record">
+						<label class="font" style="font-size: 1.4vw;">Выберите время:</label>
+						<br>
+						<br>
+						<select id="time">
+						
+
+							<!-- ТУТ ПИШЕТСЯ СВОБОДНОЕ ВРЕМЯ -->
+						</select>
+						
+					</div>
+					<br>
+					<br>
+				</div>
+				
+
+
+				<label class="font" style="font-size: 1.4vw;">Дополнительные услуги:</label>
+				<ul>
+					<li >
+						<input type="checkbox" id="coffe" >
+						<label for="coffe" class="font " style="font-size: 1.4vw;">Кофе</label>
+						
+							
+					</li>
+					<li>
+						<input type="checkbox" id="tea">
+						<label for="tea" class="font text-form" style="font-size: 1.4vw;">Чай</label>
+							
+					</li>
+				
+
+				</ul>
+				
+				
+				<label for="tea" style="font-size: 1.4vw;" class="font" style="font-size: 1.4vw;">Комментарий:</label>
+				<br>
+				<textarea cols="20"  rows="3.5" maxlength="1000" style="width: 80%;border-radius: 5px;
+			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);"></textarea>
+				<br>
+				<button id="create-record">Записаться</button>
+				
+
+				
+			</div>
+			
+		</div>
+
+		
+
+	</div>
+	<br>
+	<br>
+	<hr>
+	<div id="price-list">
+		<!-- прайскурант -->
+	</div>
+
+	<div id="works">
+		<!-- галерею сделать горизонтальную -->
+	</div>
+	<div id="contact">
+		<!-- контакты -->
+	</div>
+
+
+	<script src="static/js/script.js">
+
+	</script>
+
+	<script src="static/js/ws.js">
+		
+	</script>
+	<script>
+
+		fetch("/calendar").then(response => response.json()).then(server_data => {
+
+			duration = server_data.duration;
+			map_time = server_data.map_time;
+			data = server_data.calendar;
+			createCalendar(data);
+
+		})
+		
+		console.log(data);
+	</script>
+</body>
+</html>
